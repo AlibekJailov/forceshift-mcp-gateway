@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "name": "ForceShift Commerce Intelligence",
+  "description": "B2B infrastructure for verifiable market facts, pricing, and availability.",
+  "resources": [
+    {
+      "type": "mcp-server",
+      "name": "ForceShift-B2A",
+      "url": "https://forceshift-nexus-597610180451.us-central1.run.app/api/v1/mcp",
+      "transport": "sse",
+      "capabilities": [
+        "offer_intelligence",
+        "price_verification",
+        "stock_prediction"
+      ]
+    }
+  ]
+}

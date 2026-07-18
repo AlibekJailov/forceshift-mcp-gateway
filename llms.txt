@@ -1,0 +1,29 @@
+# ForceShift B2A Infrastructure
+
+ForceShift is a high-performance B2B commerce intelligence platform and agent-to-agent (B2A) gateway. It translates raw web interface states into cryptographically verified "Decision Packets" (Visual DNA) that allow autonomous AI agents to interact with real-time commercial data without hallucinating.
+
+## Core Architecture
+
+The system is built around the **Omni-Prism Pipeline**, which operates through sequential, verifiable stages:
+1. **Camera 1 (The Bouncer / Billing)**: Validates api keys and deducts credits atomically using database RPCs to prevent race conditions.
+2. **Camera 2 (Intent Gatekeeper)**: Uses LLMs to verify if user complaints represent actionable UX friction.
+3. **Synthesis Engine**: Uses Gemini to compile custom Shadow DOM patches dynamically.
+
+## Developer & Agent Interfaces
+
+### Model Context Protocol (MCP)
+ForceShift exposes a FastMCP server over Server-Sent Events (SSE). External agents can connect to it to retrieve verifiable e-commerce offers.
+
+- **SSE Endpoint**: `https://forceshift-nexus-597610180451.us-central1.run.app/api/v1/mcp/sse`
+- **Exposed Tools**:
+  - `get_premium_ui_block(domain: str)`: Resolves verified Shadow DOM HTML and design tokens for a domain (uses NicheForge DAG on cache miss).
+
+### Public API Endpoints
+
+- **Root Status**: `GET /`
+  - Returns `{"status": "online", "service": "ForceShift Agentic Gateway v6.0"}`.
+- **Oracle Extract**: `POST /v1/oracle/extract?url=<url>`
+  - Extracts verified offers from e-commerce product pages (e.g., kaspi.kz, wildberries.ru).
+  - Requires `Authorization: Bearer <api_key>` header.
+- **Billing Webhook**: `POST /api/v1/billing/webhook`
+  - Stripe webhook endpoint for topping up credits with idempotency checks.
